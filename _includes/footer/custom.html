@@ -1,0 +1,40 @@
+<!-- start custom footer snippets -->
+
+<div class="footer-logos">
+  <a href="https://fcs.unc.edu.ar" target="_blank" rel="noopener">
+    <img src="{{ '/assets/img/fcs.png' | relative_url }}" alt="Facultad de Ciencias Sociales, UNC">
+  </a>
+  <a href="https://famaf.unc.edu.ar" target="_blank" rel="noopener">
+    <img src="{{ '/assets/img/famaf.png' | relative_url }}" alt="FAMAF, UNC">
+  </a>
+  <a href="http://www.unc.edu.ar/" target="_blank" rel="noopener">
+    <img src="{{ '/assets/img/unc.svg' | relative_url }}" alt="Universidad Nacional de Córdoba (UNC)">
+  </a>
+</div>
+
+<style>
+  .footer-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+  .footer-logos img {
+    height: 90px;
+    width: auto;
+  }
+</style>
+
+<!-- Botón volver arriba -->
+<script src="https://unpkg.com/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js"></script>
+
+<script>
+  addBackToTop({
+    diameter: 56,
+    backgroundColor: '#00334f',
+    textColor: '#fff'
+  });
+</script>
+<!-- end custom footer snippets -->

@@ -1,0 +1,42 @@
+{% assign f = site.data.footer %}
+{% assign hasta = site.time | date: '%Y' %}
+{% assign desde = site.footer.since | default: hasta %}
+<div class="cbte-footer">
+  <div class="cbte-footer__cols">
+    <div class="cbte-footer__brand">
+      <h4>{{ site.title }}</h4>
+      <p>{{ site.subtitle }}</p>
+      <p><a href="{{ f.integrantes }}">Equipo</a></p>
+      <p><a href="{{ f.agradecimientos }}">Agradecimientos</a></p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    {% for col in f.columnas %}
+    <div class="cbte-footer__col">
+      <h4>{{ col.titulo }}</h4>
+      <ul>
+        {% for l in col.links %}
+          {% assign h = l.url %}
+          {% unless l.url contains '://' or l.url contains 'mailto:' %}{% assign h = l.url | relative_url %}{% endunless %}
+          <li><a href="{{ h }}">{{ l.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="cbte-footer__sub">
+    <span>{{ f.suscripcion.texto }}</span>
+    <a class="cbte-footer__btn" href="{{ site.data.canasta.suscripcion_url }}">{{ f.suscripcion.boton }}</a>
+  </div>
+
+  <div class="cbte-footer__redes">
+    {% for r in site.footer.links %}{% if r.url %}
+    <a href="{{ r.url }}" aria-label="{{ r.label }}"{% if r.rel %} rel="{{ r.rel }}"{% endif %}><i class="{{ r.icon }}"></i></a>
+    {% endif %}{% endfor %}
+  </div>
+
+  <div class="cbte-footer__bar">
+    <span class="cbte-footer__radicacion">{{ f.radicacion }}</span>
+    <span class="cbte-footer__legal">© {{ desde }}{% if desde != hasta %}-{{ hasta }}{% endif %} {{ f.autor }} · {{ f.licencias }}</span>
+  </div>
+</div>

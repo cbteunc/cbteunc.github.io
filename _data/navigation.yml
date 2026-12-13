@@ -1,0 +1,7 @@
+main:
+  - title: "Inicio"
+    url: /
+  - title: "Equipo"  
+    url: /nombres.html
+  - title: "Contacto"  
+    url: /contacto.html

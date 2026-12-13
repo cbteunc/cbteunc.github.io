@@ -1,0 +1,78 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% assign publicaciones = site.categories.informes
+  | where_exp: "post", "post.hidden != true"
+  | sort: "date"
+  | reverse %}
+
+{% assign ultimo = publicaciones | first %}
+
+{% if ultimo %}
+
+<section class="informe-destacado">
+
+  <div class="informe-destacado__header">
+    <span class="informe-etiqueta">Último informe</span>
+    <span class="informe-fecha">
+      {{ ultimo.date | date: "%d/%m/%Y" }}
+    </span>
+  </div>
+
+  <h2>
+    <a href="{{ ultimo.url | relative_url }}">
+      {{ ultimo.title }}
+    </a>
+  </h2>
+
+    <div class="informe-resultados">
+    {{ ultimo.content }}
+    </div>
+
+</section>
+
+{% endif %}
+
+<h2 class="archivo-informes-titulo">
+  Informes anteriores
+</h2>
+
+<div class="informes-grid">
+
+  {% for post in publicaciones offset:1 %}
+
+    <article class="informe-card">
+
+      {% if post.header.teaser %}
+        <a href="{{ post.url | relative_url }}">
+          <img
+            src="{{ post.header.teaser | relative_url }}"
+            alt="{{ post.title }}">
+        </a>
+      {% endif %}
+
+      <div class="informe-card__content">
+
+        <span class="informe-fecha">
+          {{ post.date | date: "%d/%m/%Y" }}
+        </span>
+
+        <h3>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h3>
+
+        <a href="{{ post.url | relative_url }}">
+          Leer publicación →
+        </a>
+
+      </div>
+    </article>
+
+  {% endfor %}
+
+</div>

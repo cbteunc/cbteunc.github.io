@@ -1,0 +1,72 @@
+# Único archivo a editar cada mes
+periodo: "ENERO 2026"
+rango_informes: "Julio 2025 - Enero 2026"
+
+perfiles:
+  - nombre: "Perfil 1"
+    descripcion: "Estudiante que vive en un departamento alquilado"
+    monto: "$830.212,8"
+  - nombre: "Perfil 2"
+    descripcion: "Estudiante que vive en una residencia universitaria"
+    monto: "$567.004,4"
+  - nombre: "Perfil 3"
+    descripcion: "Estudiante que vive con su grupo familiar y no es el principal aportante"
+    monto: "$392.464"
+
+otros_gastos:
+  titulo: "Otros gastos asociados a la vida estudiantil"
+  descripcion: "Gastos que no están contemplados en los perfiles de consumo mensual."
+
+viajes:
+  titulo: "Volver a casa"
+  descripcion: "Costos estimados del regreso al lugar de origen."
+  boton: "Consultar costos por región"
+  url: "/anexo-viajes"
+  tablas:
+    - titulo: "Dentro de Córdoba"
+      columna: "Distancia"
+      filas:
+        - { nombre: "Menos 50 km Córdoba", costo: "$6.120,8" }
+        - { nombre: "Entre 50 a 100 km Córdoba", costo: "$12.640,0" }
+        - { nombre: "Más de 100 km Córdoba", costo: "$32.759,1" }
+    - titulo: "Hacia otras provincias"
+      columna: "Región"
+      filas:
+        - { nombre: "Región Centro", costo: "$44.783,0" }
+        - { nombre: "Región Cuyo", costo: "$51.020,7" }
+        - { nombre: "Región NOA", costo: "$75.504,8" }
+        - { nombre: "Región NEA", costo: "$64.504,8" }
+        - { nombre: "Región Sur", costo: "$131.585,0" }
+    - titulo: "Vuelos"
+      columna: "Destino"
+      filas:
+        - { nombre: "Vuelo a Viedma", costo: "$151.820,4" }
+        - { nombre: "Vuelo a Ushuaia", costo: "$220.432,3" }
+
+enlaces:
+  - titulo: "Canastas anteriores"
+    texto: "Todos los resultados de las mediciones mensuales junto a sus respectivos informes."
+    mostrar_rango: true
+    icono: "fas fa-history"
+    url: "/registro_canastas.html"
+  - titulo: "Metodología"
+    texto: "Conformación de la canasta, rubros a considerar y perfiles de consumo."
+    icono: "fa-brands fa-readme"
+    url: "https://drive.google.com/file/d/1z9VMHn8pJQQkuqrXUQVEaBCw38SgtJZz/view?usp=sharing"
+  - titulo: "Código"
+    texto: "El scraper en Python que releva los precios cada mes."
+    icono: "fa-brands fa-python"
+    url: "https://github.com/cbteunc/cbte-scraper"
+  - titulo: "Datos"
+    texto: "Datos recopilados mensualmente desde julio de 2025 hasta la actualidad."
+    icono: "fa-regular fa-file-excel"
+    url: "https://github.com/cbteunc/"
+
+cita:
+  texto: >-
+    Accotto, J. F., Caviglia Morán, L. A., Demarco, T. E., Escalonilla, R. G., Galíndez, S.,
+    Giletta, A. G., Gómez, M. S., Grigioni, L., Leiva, A. I., Moiguer, S. M., Montrucchio, F.,
+    Pagani, F. T., Perez Sbarato, R. y Petro, J. (2026). Estudiar hoy: Costos y estrategias
+    para el ingreso y permanencia en la Facultad de Ciencias Sociales. Canasta Básica Total
+    Estudiantil (CBTE), informe mensual enero 2026. Canasta Básica Total Estudiantil (CBTE).
+  url: "https://drive.google.com/file/d/1yxehnQ0TJZf_hBe625oiG9PbZazsJOE2/view?usp=sharing"

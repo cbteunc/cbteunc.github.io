@@ -1,0 +1,33 @@
+columnas:
+  - titulo: "Resultados"
+    links:
+      - { label: "Informe enero 2026", url: "https://drive.google.com/file/d/1yxehnQ0TJZf_hBe625oiG9PbZazsJOE2/view?usp=sharing" }
+      - { label: "Anexo: volver a casa enero 2026", url: "/anexo-viajes.html" }
+      - { label: "Mediciones anteriores", url: "/registro_canastas.html" }
+
+  - titulo: "Estudiar hoy"
+    links:
+      - { label: "Parte 1: Canasta Básica (CBTE)", url: "https://drive.google.com/file/d/1z9VMHn8pJQQkuqrXUQVEaBCw38SgtJZz/view?usp=sharing" }
+      - { label: "Parte 2: Gastos, recorte y ahorro", url: "https://drive.google.com/file/d/1wbYAA66nXfwGlQGgqUrklnITNsoHb14z/view?usp=drive_link" }
+
+  - titulo: "Datos y código"
+    links:
+      - { label: "Base de datos (CC BY-SA 4.0)", url: "https://github.com/cbteunc" }
+      - { label: "Código del scraper (GPL-3.0)", url: "https://github.com/cbteunc/cbte-scraper" }
+
+  - titulo: "Divulación y transferencia"
+    links:
+      - { label: "Reel resumen del proyecto", url: "https://www.instagram.com/reel/DKiBpbJRNek/" }
+      - { label: "Estamos llegando FM", url: "/divulgacion-y-transferencia.html#nota-radial-en-estamos-llegando-fm" }
+      - { label: "Nota en La Voz", url: "/divulgacion-y-transferencia.html#nota-en-la-voz-en-vivo" }
+      - { label: "Cuadernos de Coyuntura (FCS)", url: "/divulgacion-y-transferencia.html#revista-cuadernos-de-coyuntura" }
+
+suscripcion:
+  texto: "Recibí los informes mensuales por mail"
+  boton: "Suscribirme"
+
+integrantes: "/nombres.html"
+agradecimientos: "/nombres.html#agradecimientos"
+autor: "Proyecto CBTE"
+licencias: "Datos CC BY-SA 4.0 · Código GPL-3.0"
+radicacion: "El proyecto se radica en la Universidad Nacional de Córdoba y contamos con la Declaración de Interés de la Facultad de Ciencias Sociales."
