@@ -1,0 +1,53 @@
+---
+title: "Canasta Básica Total Estudiantil"
+layout: splash
+permalink: /
+excerpt: "La gratuidad educativa no resulta suficiente para asegurar el acceso y la permanencia del estudiantado en la facultad. A raíz de este supuesto, nos preguntamos: ¿cuánto cuesta estudiar hoy en la Facultad de Ciencias Sociales?"
+header:
+  overlay_color: "#00334f"
+  overlay_filter: "0.5"
+  overlay_image: /assets/img/banner.jpg
+  actions:
+    - label: "Informes mensuales"
+      url: "/registro_canastas.html"
+---
+{% assign d = site.data.cbte %}
+<div class="cbte-section">
+<p class="cbte-kicker">{{ d.periodo }}</p>
+<h1>Gasto total aproximado de cada perfil de estudiante</h1>
+<div class="cards-container">
+{% for p in d.perfiles %}
+<div class="card">
+<p><i class="fas fa-shopping-basket icon" aria-hidden="true"></i> <strong>{{ p.nombre }}</strong></p>
+<p>{{ p.descripcion }}</p>
+<p class="number">{{ p.monto }}</p>
+</div>
+{% endfor %}
+</div>
+
+<h2>{{ d.otros_gastos.titulo }}</h2>
+<p>{{ d.otros_gastos.descripcion }}</p>
+<div class="callout">
+<i class="fas fa-suitcase-rolling" aria-hidden="true"></i>
+<div>
+<p class="callout-title">{{ d.viajes.titulo }}</p>
+<p>{{ d.viajes.descripcion }}</p>
+</div>
+<a class="callout-btn" href="{{ d.viajes.url | relative_url }}">{{ d.viajes.boton }}</a>
+</div>
+
+<div class="cbte-quicklinks">
+{% for e in d.enlaces %}
+{% if e.url contains '://' %}{% assign href = e.url %}{% else %}{% assign href = e.url | relative_url %}{% endif %}
+<div class="quicklink">
+<a class="ql-media" href="{{ href }}" aria-label="{{ e.titulo }}"><i class="{{ e.icono }}" aria-hidden="true"></i></a>
+<h3>{{ e.titulo }}</h3>
+<p>{{ e.texto }}{% if e.mostrar_rango %} {{ d.rango_informes }}.{% endif %}</p>
+<a class="btn" href="{{ href }}">Conocer más</a>
+</div>
+{% endfor %}
+</div>
+
+<h3>Cómo citar</h3>
+<small>{{ d.cita.texto }} <a href="{{ d.cita.url }}">{{ d.cita.url }}</a></small>
+</div>
