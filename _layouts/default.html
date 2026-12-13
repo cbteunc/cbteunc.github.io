@@ -1,48 +1,38 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+---
+---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+
+<!doctype html>
+{% include copyright.html %}
+<html lang="{{ locale | replace: '_', '-' | default: 'en' }}" class="no-js" dir="{{ page.direction | default: layout.direction | default: site.direction | default: 'ltr' }}">
   <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-{% seo %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
-    {% include head-custom.html %}
+    {% include head.html locale=locale %}
+    {% include head/custom.html %}
   </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        <h1>Canasta Básica Total Estudiantil</h1>
 
-        {% if site.logo %}
-          <img src="{{site.logo | relative_url}}" alt="Logo" />
-        {% endif %}
+  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
+    {% include_cached skip-links.html locale=locale %}
+    {% include_cached masthead.html locale=locale %}
 
-        <p>
-          {{ site.description | default: site.github.project_tagline }}
-        </p>
-
-        <p>
-          <i class="fa fa-info-circle" aria-hidden="true"></i> ¿Querés participar o tenés alguna consulta? Mandanos un mail a <code>{{ site.email }}</code>
-        </p>
-        {% if site.show_downloads %}
-        <ul class="downloads">
-          <li><a href="https://drive.google.com/file/d/1-VCGG88J0Ab_QQzA5bQSqe4h7wH2rucD/view?usp=sharing" target="_blank" rel="noopener noreferrer"> Leer <strong>Informe enero 2026</strong></a></li>
-          <li><a href="https://drive.google.com/drive/folders/103s4BQ4UvxiaGjwwo2z-xXbco0a3vsHX?usp=drive_link" target="_blank" rel="noopener noreferrer"> Leer <strong>Informes anteriores</strong></a></li>
-          <li><a href="https://forms.gle/HKFYZPXSiQC2Uhjv5" target="_blank" rel="noopener noreferrer"> <i class="fa fa-envelope-o" aria-hidden="true"></i> Recibir <strong>Informes mensuales</strong></a></li>
-        </ul>
-        {% endif %}
-      </header>
-      <section>
-
+    <div class="initial-content">
       {{ content }}
-
-      </section>
-
+      {% include after-content.html %}
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+
+    {% if site.search == true %}
+      <div class="search-content">
+        {% include_cached search/search_form.html locale=locale %}
+      </div>
+    {% endif %}
+
+    <div id="footer" class="page__footer">
+      <footer>
+        {% include footer/custom.html %}
+        {% include_cached footer.html locale=locale %}
+      </footer>
+    </div>
+
+    {% include scripts.html locale=locale %}
   </body>
+  
 </html>

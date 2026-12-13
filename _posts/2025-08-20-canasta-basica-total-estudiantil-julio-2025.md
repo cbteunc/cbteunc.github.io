@@ -1,17 +1,18 @@
 ---
-layout: post
+layout: posts
 author: "Equipo CBTE"
-title: "CBTE julio 2025"
+title: "Julio 2025"
 date: 2025-08-20
+categories:
+  - informes
+informe_url: https://drive.google.com/file/d/1O_bq6CE0OsTDHmBQm8qNYqLSdugrXy6y/view?usp=sharing
+precios: 
+  alquiler: $709.568,7 
+  residencia: $485.630,8 
+  familia: $359.427,7
 tags: [canasta, julio, 2025]
 ---
 
-| Perfil                                                                   | Gastos      |
-|--------------------------------------------------------------------------|-------------|
-| Estudiante que vive en un departamento alquilado                         | $709.568,7  |
-| Estudiante que vive en residencia universitaria                          | $485.630,8  |
-| Estudiante que vive con su grupo familiar y no es el principal aportante | $359.427,7  |
+{% include tabla-post.html %}
 
-<a href="https://drive.google.com/file/d/1O_bq6CE0OsTDHmBQm8qNYqLSdugrXy6y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
-    <i class="fa fa-file-o" aria-hidden="true"></i>  Leer el informe completo y ver los gráficos
-</a>
+{% include btn-informe.html %}
