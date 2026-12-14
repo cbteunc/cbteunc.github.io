@@ -309,7 +309,7 @@ details {
   }
 }
 
-/* ---- Resource cards ---- */
+
 /* ---- Resource cards ---- */
 .resource-card {
   position: relative;
@@ -323,7 +323,7 @@ details {
   text-decoration: none !important;
   border: 1px solid transparent;
   transition: border-color .2s ease, box-shadow .2s ease;
- 
+
   // Accent line at the bottom
   &::after {
     content: "";
@@ -338,7 +338,7 @@ details {
     transform-origin: left;
     transition: transform .25s ease, opacity .2s ease;
   }
- 
+
   .resource-icon {
     flex-shrink: 0;
     font-size: 28px;
@@ -349,10 +349,11 @@ details {
     width: 46px;
     height: 46px;
   }
- 
+
   .resource-info {
     flex: 1;
- 
+    min-width: 0;
+
     strong {
       display: block;
       color: $cbte-navy;
@@ -360,7 +361,7 @@ details {
       font-weight: 700;
       margin-bottom: 3px;
     }
- 
+
     small {
       display: block;
       color: $cbte-text;
@@ -369,26 +370,58 @@ details {
       opacity: .85;
     }
   }
- 
+
   .resource-arrow {
+    flex-shrink: 0;
     color: $cbte-gold;
     opacity: 0;
     transform: translateX(-5px);
     transition: opacity .2s ease, transform .25s ease;
   }
- 
+
+  // Hover only on devices that support it
   @media (hover: hover) {
     &:hover,
     &:focus-visible {
+      border-color: $cbte-gold;
+
       &::after {
         opacity: 1;
         transform: scaleX(1);
       }
- 
+
       .resource-arrow {
         opacity: 1;
         transform: translateX(0);
       }
+    }
+  }
+
+  // Mobile
+  @media (max-width: 600px) {
+    gap: .65rem;
+    padding: .85rem .9rem;
+
+    .resource-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 23px;
+    }
+
+    .resource-info {
+      strong {
+        font-size: .92rem;
+      }
+
+      small {
+        font-size: .78rem;
+      }
+    }
+
+    .resource-arrow {
+      opacity: 1;
+      transform: none;
+      font-size: .9rem;
     }
   }
 }
