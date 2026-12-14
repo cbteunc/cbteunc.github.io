@@ -25,6 +25,7 @@ columnas:
 suscripcion:
   texto: "Recibí los informes mensuales por mail"
   boton: "Suscribirme"
+  url: "https://forms.gle/HKFYZPXSiQC2Uhjv5"
 
 integrantes: "/nombres.html"
 agradecimientos: "/nombres.html#agradecimientos"

@@ -4,8 +4,6 @@ permalink: /nombres
 title: "Equipo y agradecimientos"
 ---
 
-<img src="/assets/img/banner_cbte.png" alt="Banner CBTE" width="1200">
-
 ## Equipo autogestivo de investigación
 - Accotto Julián Fernando (Estudiante de la Licenciatura en Sociología, FCS, UNC)
 - Caviglia Morán Lucrecia Angela (Estudiante de la Licenciatura en Ciencia Política, FCS, UNC)
