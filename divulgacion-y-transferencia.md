@@ -31,6 +31,6 @@ title: "Divulgación y transferencia"
 
 ## Revista Cuadernos de Coyuntura 
 
-- Accotto, J. F., Caviglia Morán, L. A., Demarco, T. E., Escalonilla, R. G., Galíndez, S., Giletta, A. G., Gómez, M. S., Grigioni, L., Moiguer, S. M., Montrucchio, F., & Perez Sbarato, R. (2026). Proyecto Estudiar hoy. Costos y estrategias para el ingreso y permanencia en la Facultad de Ciencias Sociales: Sección Perspectivas. _Cuadernos De Coyuntura_, 11(continuo), 1-7. [https://revistas.unc.edu.ar/index.php/CuadernosConyuntura/article/view/53860](https://revistas.unc.edu.ar/index.php/CuadernosConyuntura/article/view/53860)
+- Accotto, J. F., Caviglia Morán, L. A., Demarco, T. E., Escalonilla, R. G., Galíndez, S., Giletta, A. G., Gómez, M. S., Grigioni, L., Moiguer, S. M., Montrucchio, F., & Perez Sbarato, R. (2026). Proyecto Estudiar hoy. Costos y estrategias para el ingreso y permanencia en la Facultad de Ciencias Sociales: Sección Perspectivas. _Cuadernos De Coyuntura_, 11(continuo), 1-7. [Leer artículo](https://revistas.unc.edu.ar/index.php/CuadernosConyuntura/article/view/53860)
 
 <i class="fas fa-exclamation fa-2x fa-pull-left" aria-hidden="true"></i> Para más detalles, te recomendamos leer nuestro [archivo metodológico](./metodologia.html).
