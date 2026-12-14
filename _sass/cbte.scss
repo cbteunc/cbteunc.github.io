@@ -310,6 +310,7 @@ details {
 }
 
 /* ---- Resource cards ---- */
+/* ---- Resource cards ---- */
 .resource-card {
   position: relative;
   display: flex;
@@ -322,7 +323,7 @@ details {
   text-decoration: none !important;
   border: 1px solid transparent;
   transition: border-color .2s ease, box-shadow .2s ease;
-
+ 
   // Accent line at the bottom
   &::after {
     content: "";
@@ -337,7 +338,7 @@ details {
     transform-origin: left;
     transition: transform .25s ease, opacity .2s ease;
   }
-
+ 
   .resource-icon {
     flex-shrink: 0;
     font-size: 28px;
@@ -348,10 +349,10 @@ details {
     width: 46px;
     height: 46px;
   }
-
+ 
   .resource-info {
     flex: 1;
-
+ 
     strong {
       display: block;
       color: $cbte-navy;
@@ -359,7 +360,7 @@ details {
       font-weight: 700;
       margin-bottom: 3px;
     }
-
+ 
     small {
       display: block;
       color: $cbte-text;
@@ -368,14 +369,14 @@ details {
       opacity: .85;
     }
   }
-
+ 
   .resource-arrow {
     color: $cbte-gold;
     opacity: 0;
     transform: translateX(-5px);
     transition: opacity .2s ease, transform .25s ease;
   }
-
+ 
   @media (hover: hover) {
     &:hover,
     &:focus-visible {
@@ -383,7 +384,7 @@ details {
         opacity: 1;
         transform: scaleX(1);
       }
-
+ 
       .resource-arrow {
         opacity: 1;
         transform: translateX(0);
@@ -620,6 +621,6 @@ audio { width: 100%; max-width: 560px; display: block; margin: 0 0 1rem; }
     &__cols { grid-template-columns: 1fr 1fr; }
     &__brand { grid-column: 1 / -1; text-align: center; }
     &__bar { flex-direction: column; text-align: center; }
-    &__radicacion, &__legal { max-width: none; text-align: center; }
+    &__radicacion, &__legal { flex: 0 0 auto; max-width: none; text-align: center; }
   }
 }
