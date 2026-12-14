@@ -1,21 +1,26 @@
+// CBTE custom components
+
 /* ==========================================================================
-   Componentes propios del sitio CBTE (tarjetas, callouts, botones, etc.)
+   1. Variables
    ========================================================================== */
 
 $cbte-navy:       #004e74;
-$cbte-navy-dark:  #00334f; 
+$cbte-navy-dark:  #00334f;
 $cbte-navy-soft:  #0072b2;
-$cbte-gold:       #71d0ff; 
-$cbte-gold-light: #caedff; 
-$cbte-bg-soft:    #e8f6fd; 
+$cbte-gold:       #71d0ff;
+$cbte-gold-light: #caedff;
+$cbte-bg-soft:    #e8f6fd;
 $cbte-link:       #006496;
 $cbte-text:       #495057;
 
-/* ---- Masthead / navegación ---------------------------------------------- */
+/* ==========================================================================
+   2. Header and navigation
+   ========================================================================== */
+
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 100;            
+  z-index: 100;
   box-shadow: 0 2px 8px rgba($cbte-navy-dark, .35);
   background: $cbte-navy;
   border-bottom: 3px solid $cbte-gold;
@@ -46,12 +51,15 @@ $cbte-text:       #495057;
   }
 }
 
-html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
+html { scroll-padding-top: 4rem; }  // keeps anchor targets visible under the sticky header
 
-/* ---- Hero de la portada -------------------------------------------------- */
+/* ==========================================================================
+   3. Homepage hero
+   ========================================================================== */
+
 .page__hero--overlay {
-  background-size: auto 120%;   
-  background-position: center;   // antes center
+  background-size: auto 120%;
+  background-position: center;
   .page__title,
   .page__lead,
   .page__outro {
@@ -62,7 +70,9 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
 
   .btn {
     background: transparent; color: #fff; margin: 0 .5rem .5rem 0;
-    &:hover { background: $cbte-navy; color: #fff; }
+    @media (hover: hover) { &:hover { background: $cbte-navy; color: #fff; } }
+    // touch screens: also cancels the theme's own hover
+    @media (hover: none) { &:hover { background: transparent; } }
 
     &::after {
       content: "→";
@@ -75,39 +85,27 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
       transition: all .25s ease;
     }
 
-    &:hover::after,
-    &:focus-visible::after {
-      max-width: 1.5em;
-      margin-left: .5em;
-      opacity: 1;
+    @media (hover: hover) {
+      &:hover::after,
+      &:focus-visible::after {
+        max-width: 1.5em;
+        margin-left: .5em;
+        opacity: 1;
+      }
     }
   }
 
   @media (max-width: 768px) {
     background-position: center;
-    background-size: 0;                    // oculta el mapa en celular
+    background-size: 0;                    // hides the map on mobile
   }
 }
 
-/* ---- Footer -------------------------------------------------------------- */
-.page__footer {
-  color: #424242;
-  a { color: #4a4a4a; }
-  .page__footer-follow .social-icons a { color: #2f2a2a; }
-}
+/* ==========================================================================
+   4. Homepage sections
+   ========================================================================== */
 
-.cbte-footer-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  align-items: center;
-  justify-content: center;
-  margin: 0 0 1.25rem;
-
-  img { width: auto; max-width: 100%; }
-}
-
-/* ---- Secciones de la portada -------------------------------------------- */
+/* ---- Section headings ---- */
 .cbte-section {
 
   h2 {
@@ -118,6 +116,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
   }
 }
 
+/* ---- Date label ---- */
 .cbte-kicker {
   display: inline-block;
   margin: 0 0 0.5rem;
@@ -129,7 +128,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
   letter-spacing: 0.08em;
 }
 
-/* Accesos rápidos */
+/* ---- Quick links ---- */
 .cbte-quicklinks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -141,7 +140,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
     flex-direction: column;
     background: transparent;
 
-    // Panel con el ícono grande, como la imagen de cada card
+    // Large icon panel, used as the card image
     .ql-media {
       display: flex;
       align-items: center;
@@ -164,7 +163,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
     }
 
     p {
-      flex: 1;                      // empuja el botón al fondo de la card
+      flex: 1;                      // pushes the button to the bottom of the card
       margin: 0 0 1rem;
       font-size: 0.85rem;
       line-height: 1.5;
@@ -177,12 +176,12 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
       background: $cbte-navy;
       color: #fff;
       font-weight: 700;
-      &:hover { background: $cbte-link; color: #fff; }
+      @media (hover: hover) { &:hover { background: $cbte-link; color: #fff; } }
     }
   }
 }
 
-/* ---- Tarjetas de perfiles ------------------------------------------------ */
+/* ---- Student profile cards ---- */
 .cards-container {
   display: flex;
   gap: 1rem;
@@ -211,7 +210,11 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
   .number { font-size: 1.75em; font-weight: 700; color: $cbte-gold-light; }
 }
 
-/* ---- Callouts ------------------------------------------------------------ */
+/* ==========================================================================
+   5. Reusable components
+   ========================================================================== */
+
+/* ---- Callouts ---- */
 .callout {
   display: flex;
   align-items: flex-start;
@@ -240,8 +243,8 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
   }
 
   .callout-btn {
-    margin-left: auto;        // lo empuja a la derecha
-    align-self: center;       // lo centra en vertical
+    margin-left: auto;        // pushes it to the right
+    align-self: center;       // centers it vertically
     flex-shrink: 0;
     padding: .5rem 1rem;
     background: $cbte-navy;
@@ -250,7 +253,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
     font-weight: 700;
     text-decoration: none;
     border-radius: 4px;
-    &:hover { background: $cbte-navy-soft; color: #fff; text-decoration: none; }
+    @media (hover: hover) { &:hover { background: $cbte-navy-soft; color: #fff; text-decoration: none; } }
     &:visited { color: #fff; }
 
     &::after {
@@ -264,11 +267,13 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
       transition: all .25s ease;
     }
 
-    &:hover::after,
-    &:focus-visible::after {
-      max-width: 1.5em;
-      margin-left: .5em;
-      opacity: 1;
+    @media (hover: hover) {
+      &:hover::after,
+      &:focus-visible::after {
+        max-width: 1.5em;
+        margin-left: .5em;
+        opacity: 1;
+      }
     }
   }
 
@@ -278,79 +283,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
   }
 }
 
-.tabla-canasta {
-  display: table;
-  width: 100%;
-  border-collapse: collapse;
-  font-family: Montserrat, sans-serif;
- 
-  th, td { padding: .8em 1em; text-align: left; }
-  th { background: #00334f; color: #fff; }
-  td { background: #fff; color: #222; border-bottom: 1px solid #dde5ea; }
-  tr:nth-child(even) td { background: #f1f6f9; }
-  .monto { text-align: right; white-space: nowrap; }
-  td.monto { font-weight: 700; color: #00334f; }
-}
-
-// Footer
-.page__footer { background: #f1f1f1; padding: 0; margin-top: 4rem; }
-.page__footer footer { max-width: none; margin: 0; padding: 0; }
-
-.cbte-footer {
-  color: $cbte-navy-dark;
-  a { color: $cbte-link; text-decoration: none; &:hover { color: $cbte-gold } }
-  h4 { margin: 0 0 .6rem; color: $cbte-navy; font-size: 1rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-  p, ul { margin: 0 0 .4rem; font-size: .9rem; }
-  ul { list-style: none; padding: 0; }
-  li { margin-bottom: .3rem; }
-
-  &__cols {
-    display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2rem;
-    max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem;
-  }
-
-  &__sub {
-    display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
-    max-width: 1100px; margin: 0 auto; padding: 1.1rem 1.25rem;
-    border-top: 1px solid $cbte-gold-light; border-bottom: 1px solid $cbte-gold-light;
-  }
-  &__btn {
-    color: #fff !important; font-size: .8rem; font-weight: 700; text-transform: uppercase;
-    background-color: $cbte-navy-dark; border-radius: 999px; padding: .5rem 1.4rem; transition: all .2s;
-    &:hover { background: $cbte-navy; }
-  }
-
-  &__redes {
-    display: flex; justify-content: center; gap: .8rem; padding: 1.5rem 1rem;
-
-    a {
-      display: flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px;
-      background: $cbte-gold-light;
-      border: 1px solid $cbte-gold;
-      border-radius: 100%;
-      color: $cbte-navy;
-      font-size: .9rem;
-    }
-  }
-
-  &__bar {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    background: #e5e5e5; padding: 1rem 1.5rem; font-size: .85rem;
-  }
-
-  &__radicacion { flex: 1 1 320px; max-width: 560px; text-align: left; }
-  &__legal { flex: 0 1 auto; text-align: right; }
-
-  @media (max-width: 800px) {
-    &__cols { grid-template-columns: 1fr 1fr; }
-    &__brand { grid-column: 1 / -1; text-align: center; }
-    &__bar { flex-direction: column; text-align: center; }
-    &__radicacion, &__legal { max-width: none; text-align: center; }
-  }
-}
-
-/* Citas */
+/* ---- Blockquotes and pull icons ---- */
 .page__content blockquote {
   border-left: 5px solid $cbte-gold;
   background: $cbte-bg-soft;
@@ -359,7 +292,7 @@ html { scroll-padding-top: 4rem; }  // los links a #anclas no quedan tapados
 }
 .fa-pull-left { float: left; margin-right: 0.6em; color: $cbte-gold; }
 
-// Desplegables (<details>)
+/* ---- Collapsible blocks ---- */
 details {
   background: transparent;
   margin: 1.5rem 0;
@@ -376,9 +309,7 @@ details {
   }
 }
 
-/* ---- Resource cards ------------------------------------------------------ */
-
-
+/* ---- Resource cards ---- */
 .resource-card {
   position: relative;
   display: flex;
@@ -392,7 +323,7 @@ details {
   border: 1px solid transparent;
   transition: border-color .2s ease, box-shadow .2s ease;
 
-  // Segunda línea inferior
+  // Accent line at the bottom
   &::after {
     content: "";
     position: absolute;
@@ -445,21 +376,42 @@ details {
     transition: opacity .2s ease, transform .25s ease;
   }
 
-  &:hover,
-  &:focus-visible {
-    &::after {
-      opacity: 1;
-      transform: scaleX(1);
-    }
+  @media (hover: hover) {
+    &:hover,
+    &:focus-visible {
+      &::after {
+        opacity: 1;
+        transform: scaleX(1);
+      }
 
-    .resource-arrow {
-      opacity: 1;
-      transform: translateX(0);
+      .resource-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
   }
 }
 
-/* Informe destacado */
+/* ==========================================================================
+   6. Monthly reports
+   ========================================================================== */
+
+/* ---- Basket cost table ---- */
+.tabla-canasta {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Montserrat, sans-serif;
+
+  th, td { padding: .8em 1em; text-align: left; }
+  th { background: #00334f; color: #fff; }
+  td { background: #fff; color: #222; border-bottom: 1px solid #dde5ea; }
+  tr:nth-child(even) td { background: #f1f6f9; }
+  .monto { text-align: right; white-space: nowrap; }
+  td.monto { font-weight: 700; color: #00334f; }
+}
+
+/* ---- Featured report ---- */
 .informe-destacado {
   width: 100%;
   box-sizing: border-box;
@@ -518,13 +470,14 @@ details {
   font-weight: 600;
   text-decoration: none;
 
-  &:hover {
-    background: $cbte-navy-dark;
+  @media (hover: hover) {
+    &:hover {
+      background: $cbte-navy-dark;
+    }
   }
 }
 
-/* Publicaciones anteriores */
-
+/* ---- Previous reports ---- */
 .archivo-informes-titulo {
   margin-top: 2em;
   border-bottom: 1px solid #ddd;
@@ -562,7 +515,11 @@ details {
   }
 }
 
-/* ---- Medios -------------------------------------------------------------- */
+/* ==========================================================================
+   7. Content elements
+   ========================================================================== */
+
+/* ---- Audio and video ---- */
 audio { width: 100%; max-width: 560px; display: block; margin: 0 0 1rem; }
 
 .cbte-video {
@@ -575,7 +532,7 @@ audio { width: 100%; max-width: 560px; display: block; margin: 0 0 1rem; }
   box-shadow: 0 3px 10px rgba(4, 50, 99, 0.25);
 }
 
-/* ---- Tablas -------------------------------------------------------------- */
+/* ---- Tables ---- */
 .page__content table {
   display: table;
   width: 100%;
@@ -585,4 +542,84 @@ audio { width: 100%; max-width: 560px; display: block; margin: 0 0 1rem; }
 }
 @media (max-width: 600px) {
   .page__content table { display: block; overflow-x: auto; }
+}
+
+/* ==========================================================================
+   8. Footer
+   ========================================================================== */
+
+/* ---- Base styles ---- */
+.page__footer {
+  color: #424242;
+  a { color: #4a4a4a; }
+  .page__footer-follow .social-icons a { color: #2f2a2a; }
+}
+
+.cbte-footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 1.25rem;
+
+  img { width: auto; max-width: 100%; }
+}
+
+/* ---- Layout overrides ---- */
+.page__footer { background: #f1f1f1; padding: 0; margin-top: 4rem; }
+.page__footer footer { max-width: none; margin: 0; padding: 0; }
+
+.cbte-footer {
+  color: $cbte-navy-dark;
+  a { color: $cbte-link; text-decoration: none; &:hover { color: $cbte-gold } }
+  h4 { margin: 0 0 .6rem; color: $cbte-navy; font-size: 1rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  p, ul { margin: 0 0 .4rem; font-size: .9rem; }
+  ul { list-style: none; padding: 0; }
+  li { margin-bottom: .3rem; }
+
+  &__cols {
+    display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2rem;
+    max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem;
+  }
+
+  &__sub {
+    display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    max-width: 1100px; margin: 0 auto; padding: 1.1rem 1.25rem;
+    border-top: 1px solid $cbte-gold-light; border-bottom: 1px solid $cbte-gold-light;
+  }
+  &__btn {
+    color: #fff !important; font-size: .8rem; font-weight: 700; text-transform: uppercase;
+    background-color: $cbte-navy-dark; border-radius: 999px; padding: .5rem 1.4rem; transition: all .2s;
+    @media (hover: hover) { &:hover { background: $cbte-navy; } }
+  }
+
+  &__redes {
+    display: flex; justify-content: center; gap: .8rem; padding: 1.5rem 1rem;
+
+    a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      background: $cbte-gold-light;
+      border: 1px solid $cbte-gold;
+      border-radius: 100%;
+      color: $cbte-navy;
+      font-size: .9rem;
+    }
+  }
+
+  &__bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    background: #e5e5e5; padding: 1rem 1.5rem; font-size: .85rem;
+  }
+
+  &__radicacion { flex: 1 1 320px; max-width: 560px; text-align: left; }
+  &__legal { flex: 0 1 auto; text-align: right; }
+
+  @media (max-width: 800px) {
+    &__cols { grid-template-columns: 1fr 1fr; }
+    &__brand { grid-column: 1 / -1; text-align: center; }
+    &__bar { flex-direction: column; text-align: center; }
+    &__radicacion, &__legal { max-width: none; text-align: center; }
+  }
 }
