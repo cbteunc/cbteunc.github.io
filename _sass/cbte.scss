@@ -396,34 +396,6 @@ details {
       }
     }
   }
-
-  // Mobile
-  @media (max-width: 700px) {
-    gap: .65rem;
-    padding: .85rem .9rem;
-
-    .resource-icon {
-      width: 36px;
-      height: 36px;
-      font-size: 23px;
-    }
-
-    .resource-info {
-      strong {
-        font-size: .92rem;
-      }
-
-      small {
-        font-size: .78rem;
-      }
-    }
-
-    .resource-arrow {
-      opacity: 1;
-      transform: none;
-      font-size: .9rem;
-    }
-  }
 }
 
 /* ==========================================================================
